@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Data Mahasiswa</title>
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            max-width: 500px; 
+            margin: auto; 
+            padding: 20px; 
+            background-color: #fce4ec;
+        }
+
+        input, button { 
+            font-family: 'Poppins', sans-serif;
+            padding: 8px; 
+            margin: 5px 0; 
+            width: 100%;
+            border: none; /* menghapus garis tepi default */
+            border-radius: 12px; /* agar membulat */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* jika ingin ada efek bayangan */
+        }
+
+        .tombol-tambah {
+            width: 60%; /* atau 50%, sesuai selera */
+            display: block;
+            margin: 10px auto; /* agar berada di tengah */
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: #f1f1f1;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .tombol-tambah:hover {
+            background-color: #2196f3;
+            color: white;
+            cursor: pointer;
+        }
+
+        .mahasiswa-card { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-radius: 8px;
+            border-radius: 16px; /* atau 12px, 20px sesuai keinginan */
+        }
+
+    </style>
+</head>
+
+<body>
+    <h2>Kalkulator Data Mahasiswa</h2>
+    <input type="text" id="nama" placeholder="Nama Mahasiswa" />
+    <input type="number" id="tugas" placeholder="Nilai Tugas" />
+    <input type="number" id="uts" placeholder="Nilai UTS" />
+    <input type="number" id="uas" placeholder="Nilai UAS" />
+    <button class="tombol-tambah" onclick="tambahMahasiswa()">Tambah Mahasiswa</button>
+
+    <div id="hasil"></div>
+
+    <script>
+        const mahasiswaList = [];
+
+        function hitungRataRata(...nilai) {
+            const total = nilai.reduce((a, b) => a + b, 0);
+            return (total / nilai.length).toFixed(2);
+        }
+
+        function tambahMahasiswa() {
+            const nama = document.getElementById('nama').value;
+            const tugas = Number(document.getElementById('tugas').value);
+            const uts = Number(document.getElementById('uts').value);
+            const uas = Number(document.getElementById('uas').value);
+
+            const mahasiswa = { nama, nilai: [tugas, uts, uas] };
+
+            // Menggunakan spread untuk menambahkan data tanpa mutasi
+            mahasiswaList.push({ ...mahasiswa });
+
+            tampilkanMahasiswa();
+            document.getElementById('nama').value = '';
+            document.getElementById('tugas').value = '';
+            document.getElementById('uts').value = '';
+            document.getElementById('uas').value = '';
+        }
+
+        function tampilkanMahasiswa() {
+            const hasil = document.getElementById('hasil');
+            hasil.innerHTML = '';
+            mahasiswaList.forEach((mhs, index) => {
+                const { nama, nilai } = mhs; // Destructuring
+                const rataRata = hitungRataRata(...nilai); // Spread nilai array menjadi argumen
+                const card = document.createElement('div');
+                card.className = 'mahasiswa-card';
+                card.innerHTML = `<strong>${index + 1}. ${nama}</strong><br>Nilai: ${nilai.join(', ')}<br>Rata-rata: ${rataRata}`;
+                hasil.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
